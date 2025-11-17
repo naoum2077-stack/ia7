@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-Powered Trading Analysis System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تحليل فوركس احترافي باستخدام ذكاء اصطناعي حقيقي بخبرة 5 سنوات">
+    <meta name="keywords" content="تحليل فوركس, ذكاء اصطناعي, تداول, مؤشرات تقنية, RSI, MACD, Stochastic">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI-Powered Trading Analysis System</h1>
+            <p class="subtitle">تحليل فوركس احترافي باستخدام ذكاء اصطناعي حقيقي بخبرة 5 سنوات</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="form-group">
+                    <label for="currencyPair">زوج العملة:</label>
+                    <select id="currencyPair">
+                        <option value="EUR/USD">EUR/USD OTC</option>
+                        <option value="AUD/CAD">AUD/CAD OTC</option>
+                        <option value="AUD/CHF">AUD/CHF OTC</option>
+                        <option value="AUD/JPY">AUD/JPY OTC</option>
+                        <option value="AUD/NZD">AUD/NZD OTC</option>
+                        <option value="AUD/USD">AUD/USD OTC</option>
+                        <option value="CAD/CHF">CAD/CHF OTC</option>
+                        <option value="CAD/JPY">CAD/JPY OTC</option>
+                        <option value="CHF/JPY">CHF/JPY OTC</option>
+                        <option value="EUR/CHF">EUR/CHF OTC</option>
+                        <option value="EUR/GBP">EUR/GBP OTC</option>
+                        <option value="EUR/JPY">EUR/JPY OTC</option>
+                        <option value="EUR/NZD">EUR/NZD OTC</option>
+                        <option value="GBP/AUD">GBP/AUD OTC</option>
+                        <option value="GBP/JPY">GBP/JPY OTC</option>
+                        <option value="GBP/USD">GBP/USD OTC</option>
+                        <option value="USD/CAD">USD/CAD OTC</option>
+                        <option value="USD/CHF">USD/CHF OTC</option>
+                        <option value="USD/JPY">USD/JPY OTC</option>
+                        <option value="USD/INR">USD/INR OTC</option>
+                        <option value="USD/IDR">USD/IDR OTC</option>
+                        <option value="USD/BDT">USD/BDT OTC</option>
+                        <option value="USD/BRL">USD/BRL OTC</option>
+                        <option value="USD/MXN">USD/MXN OTC</option>
+                        <option value="EUR/RUB">EUR/RUB OTC</option>
+                        <option value="XAU/USD">XAU/USD OTC</option>
+                        <option value="USD/COP">USD/COP OTC</option>
+                        <option value="USD/PKR">USD/PKR OTC</option>
+                        <option value="USD/EGP">USD/EGP OTC</option>
+                        <option value="USD/ARS">USD/ARS OTC</option>
+                        <option value="BTC/USD">Bitcoin OTC</option>
+                        <option value="SOL/USD">Solana OTC</option>
+                        <option value="BNB/USD">BNB OTC</option>
+                        <option value="TON/USD">Toncoin OTC</option>
+                        <option value="ADA/USD">Cardano OTC</option>
+                        <option value="ETH/USD">Ethereum OTC</option>
+                        <option value="META">FACEBOOK INC OTC</option>
+                        <option value="AAPL">Apple OTC</option>
+                        <option value="MSFT">Microsoft OTC</option>
+                        <option value="TSLA">Tesla OTC</option>
+                        <option value="AMZN">Amazon OTC</option>
+                        <option value="V">VISA OTC</option>
+                        <option value="MCD">McDonald's OTC</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeFrame">الإطار الزمني:</label>
+                    <select id="timeFrame">
+                        <option value="1min">1 دقيقة (1m)</option>
+                        <option value="5min">5 دقائق (5m)</option>
+                        <option value="15min">15 دقيقة (15m)</option>
+                        <option value="30min">30 دقيقة (30m)</option>
+                        <option value="45min">45 دقيقة (45m)</option>
+                        <option value="1h">1 ساعة (1H)</option>
+                    </select>
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn">
+                    ابدأ التحليل الذكي
+                </button>
+
+                <div id="apiStatus" class="timestamp" style="margin-top: 15px;"></div>
+            </div>
+
+            <div class="result-panel">
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>جاري التحليل الاحترافي للبيانات الحقيقية...</p>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">قد يستغرق هذا بضع ثوانٍ</p>
+                </div>
+
+                <div class="analysis-result" id="analysisResult">
+                    <p>اختر زوج العملة والإطار الزمني ثم اضغط على "ابدأ التحليل الذكي"</p>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 10px;">
+                        يتم التحليل باستخدام بيانات حقيقية من Twelve Data API
+                    </p>
+                </div>
+
+                <div class="chart-container hidden" id="chartContainer">
+                    <div class="chart-header">
+                        <div class="chart-title" id="chartTitle">الرسم البياني للسعر</div>
+                        <div class="chart-info">
+                            <span id="priceChange">-</span>
+                            <span id="priceRange">-</span>
+                        </div>
+                    </div>
+                    <div class="price-chart" id="priceChart">
+                        <div class="chart-placeholder">سيظهر الرسم البياني هنا بعد التحليل</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-me">
+            <h2>🕌 نبذة عني</h2>
+            <div class="profile-img">م</div>
+            <h3>محمد - مطور ومحلل أسواق مالية</h3>
+            <p style="margin: 15px 0; line-height: 1.6;">
+                مطور ومحلل أسواق مالية متخصص في تطوير أنظمة الذكاء الاصطناعي للتداول. 
+                أمتلك خبرة تزيد عن 5 سنوات في مجال البرمجة وتحليل الأسواق المالية، 
+                وأعمل على تطوير حلول تداول ذكية تجمع بين التحليل الفني الأساسي والمؤشرات المتقدمة.
+            </p>
+            
+            <div class="skills">
+                <span class="skill-tag">الذكاء الاصطناعي</span>
+                <span class="skill-tag">تحليل الفوركس</span>
+                <span class="skill-tag">برمجة التداول</span>
+                <span class="skill-tag">تحليل البيانات</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">التحليل الفني</span>
+                <span class="skill-tag">البرمجة الكمية</span>
+            </div>
+            
+            <div class="certifications">
+                <h4>الشهادات والمؤهلات</h4>
+                <ul>
+                    <li>شهادة محلل مالي معتمد (CFA)</li>
+                    <li>شهادة مطور تطبيقات ويب متقدمة</li>
+                    <li>خبرة في تطوير خوارزميات التداول الآلي</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="api-settings">
+            <h3>إعدادات Twelve Data API</h3>
+            <div class="api-instructions">
+                <p>للحصول على نتائج أكثر دقة، يُنصح باستخدام مفتاح API الخاص بك من <a href="https://twelvedata.com/" target="_blank">Twelve Data</a></p>
+            </div>
+            <div class="api-form">
+                <div class="form-group">
+                    <label for="apiKey">مفتاح API:</label>
+                    <input type="password" id="apiKey" placeholder="أدخل مفتاح API الخاص بك" value="7e47aed16d534522a56be87f76f2029d">
+                </div>
+                <button class="save-api-btn" id="saveApiBtn">حفظ المفتاح</button>
+            </div>
+            <p class="timestamp" id="apiTimestamp">آخر تحديث: <span id="apiTime"></span> (مفتاح افتراضي)</p>
+            <div class="api-status">
+                <p>حالة الاتصال: <span id="apiConnectionStatus">جارٍ التحقق...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
